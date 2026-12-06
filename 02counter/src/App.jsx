@@ -1,7 +1,4 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
@@ -14,14 +11,14 @@ function App() {
     // counter +=1 ;
     setCounter(counter+1)
   }
-
+  
   const removeValue = () => {
     console.log("clicked: ",{counter});
-    // counter -=1 ;
-    setCounter(counter-1)
-    // if (counter<0) {
-
-    // }
+    if (counter > 0) {
+      setCounter(counter - 1)
+    } else {
+      setCounter(0)
+    }
   }
 
 return(

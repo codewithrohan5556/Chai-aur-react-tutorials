@@ -1,35 +1,35 @@
-import {configureStore, createSlice,nanoid} from "@reduxjs/toolkit";
+import {createSlice, nanoid } from '@reduxjs/toolkit';
 
 const initialState = {
-    todos : [{id:1,text:"Hello World"}]
+    todos: [{id: 1, text: "Hello world"}]
 }
 
 
 
 export const todoSlice = createSlice({
-    name : "todo",
+    name: 'todo',
     initialState,
-    reducers : {
-        addTodo : (state,action) => {
+    reducers: {
+        addTodo: (state, action) => {
             const todo = {
-                id:nanoid(),
-                text:action.payload.text}
+                id: nanoid(), 
+                text: action.payload
+            }
             state.todos.push(todo)
         },
-        
-        removeTodo : (state,action) => {
-            state.todos = state.todos.filter((todo) => todo.id !== action.payload)
+        removeTodo: (state, action) => {
+            state.todos = state.todos.filter((todo) => todo.id !== action.payload )
         },
         updateTodo: (state, action) => {
-            const { id, text } = action.payload;
-            const existingTodo = state.todos.find((todo) => todo.id === id);
+            const { id, text } = action.payload
+            const existingTodo = state.todos.find((todo) => todo.id === id)
             if (existingTodo) {
-                existingTodo.text = text;
+                existingTodo.text = text   // Immer handles immutability for you
             }
         },
     }
 })
 
+export const {addTodo, removeTodo,updateTodo} = todoSlice.actions
 
-export const {addTodo,removeTodo,updateTodo} = todoSlice.actions;
-export default todoSlice.reducer;
+export default todoSlice.reducer
